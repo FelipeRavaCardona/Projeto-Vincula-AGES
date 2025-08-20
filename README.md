@@ -1,3 +1,5 @@
+teste MR
+
 # Vincula Frontend 🌐
 
 Este repositório contém o **frontend do projeto Vincula**, desenvolvido em **Next.js** com **React** e **TypeScript**.  
