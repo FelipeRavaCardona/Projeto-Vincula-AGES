@@ -186,7 +186,6 @@ export default function GenericTable<T extends { id: number | string }>({
                     <TableRow
                       hover
                       key={row.id}
-                      role="checkbox"
                       tabIndex={-1}
                       selected={isItemSelected}
                       aria-checked={isItemSelected}

@@ -27,10 +27,10 @@
 
 .tableCellLabel {
   color: var(--orange-primary) !important;
+}
 
-  svg {
-    color: var(--orange-primary) !important;
-  }
+.tableCellLabel svg {
+  color: var(--orange-primary) !important;
 }
 
 .actionButton {
