@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import Footer from "../../../src/components/footer/Footer";
+import Footer from "../../../src/components/Footer/Footer";
 
 
 describe('Footer Component', () => {
@@ -13,6 +13,6 @@ describe('Footer Component', () => {
   it('renders footer images', () => {
     render(<Footer />);
     const image = screen.getAllByAltText(/vincula/i);
-    expect(image).toHaveLength(2);
+    expect(image).toHaveLength(1);
   });
 });

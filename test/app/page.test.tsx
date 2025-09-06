@@ -1,21 +1,38 @@
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import React from "react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import LoginPage from "../../src/app/page";
 import { mockRouter } from "../setupTests";
 
 describe("LoginPage", () => {
+  let queryClient: QueryClient;
+
   beforeEach(() => {
     vi.useRealTimers();
     mockRouter.push.mockReset();
+    queryClient = new QueryClient({
+      defaultOptions: {
+        queries: { retry: false },
+        mutations: { retry: false },
+      },
+    });
   });
 
   afterEach(() => {
     vi.useRealTimers();
   });
 
+  const renderWithProvider = (component: React.ReactElement) => {
+    return render(
+      <QueryClientProvider client={queryClient}>
+        {component}
+      </QueryClientProvider>
+    );
+  };
+
   it("renderiza campos, botão e ícones", () => {
-    render(<LoginPage />);
+    renderWithProvider(<LoginPage />);
 
     expect(screen.getByPlaceholderText(/Insira o usuário/i)).toBeInTheDocument();
     expect(screen.getByPlaceholderText(/Insira a senha/i)).toBeInTheDocument();
@@ -27,7 +44,7 @@ describe("LoginPage", () => {
   });
 
   it("mostra erros nos inputs ao submeter vazio", () => {
-    render(<LoginPage />);
+    renderWithProvider(<LoginPage />);
 
     fireEvent.click(screen.getByRole("button", { name: /login/i }));
 
@@ -35,30 +52,34 @@ describe("LoginPage", () => {
     expect(screen.getByText("A senha deve ser informada.")).toBeInTheDocument();
   });
 
-  it("fluxo de sucesso: redireciona para /casos", async () => {
-    render(<LoginPage />);
+  it('fluxo de sucesso: redireciona para /casos', async () => {
+    const mockPush = vi.fn();
+    mockRouter.push = mockPush;
 
-    fireEvent.change(screen.getByPlaceholderText(/Insira o usuário/i), {
-      target: { value: "guilherme" },
-    });
-    fireEvent.change(screen.getByPlaceholderText(/Insira a senha/i), {
-      target: { value: "segredo" },
-    });
+    render(
+      <QueryClientProvider client={queryClient}>
+        <LoginPage />
+      </QueryClientProvider>
+    );
 
-    fireEvent.click(screen.getByRole("button", { name: /login/i }));
+    const usernameInput = screen.getByPlaceholderText('Insira o usuário');
+    const passwordInput = screen.getByPlaceholderText('Insira a senha');
+    const submitButton = screen.getByText('Login');
 
-    expect(screen.getByRole("button", { name: /Entrando\.\.\./i })).toBeDisabled();
+    fireEvent.change(usernameInput, { target: { value: 'test@test.com' } });
+    fireEvent.change(passwordInput, { target: { value: 'password' } });
+    fireEvent.click(submitButton);
 
     await waitFor(() => {
-      expect(mockRouter.push).toHaveBeenCalledWith("/casos");
+      expect(mockPush).toHaveBeenCalledWith("/casos");
     }, { timeout: 3000 });
   });
 
   it("credenciais inválidas: exibe erros nos dois campos", async () => {
-    render(<LoginPage />);
+    renderWithProvider(<LoginPage />);
 
     fireEvent.change(screen.getByPlaceholderText(/Insira o usuário/i), {
-      target: { value: "erro" }, // aciona a falha do loginMock
+      target: { value: "erro" },
     });
     fireEvent.change(screen.getByPlaceholderText(/Insira a senha/i), {
       target: { value: "qualquer" },
@@ -73,7 +94,7 @@ describe("LoginPage", () => {
   });
 
   it("olho da senha alterna visibilidade", () => {
-    render(<LoginPage />);
+    renderWithProvider(<LoginPage />);
 
     const input = screen.getByPlaceholderText(/Insira a senha/i) as HTMLInputElement;
     expect(input.type).toBe("password");

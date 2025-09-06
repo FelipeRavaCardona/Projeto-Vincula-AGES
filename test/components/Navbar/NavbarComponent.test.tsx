@@ -12,7 +12,7 @@ describe("NavbarComponent", () => {
 
   it("renders user identity", () => {
     render(
-      <Navbar onNavigate={() => {}} onLogout={() => {}} user={user} />
+      <Navbar onNavigate={() => { }} onLogout={() => { }} user={user} />
     );
 
     expect(screen.getByText("Cicrano")).toBeInTheDocument();
@@ -21,7 +21,7 @@ describe("NavbarComponent", () => {
 
   it("toggles user menu and calls logout", () => {
     const onLogout = vi.fn();
-    render(<Navbar onNavigate={() => {}} onLogout={onLogout} user={user} />);
+    render(<Navbar onNavigate={() => { }} onLogout={onLogout} user={user} />);
 
     const toggle = screen.getByRole("button", { name: "Abrir menu do usuário" });
     fireEvent.click(toggle);
@@ -31,12 +31,12 @@ describe("NavbarComponent", () => {
     expect(onLogout).toHaveBeenCalled();
   });
 
-  it("navigates to /home when logo is clicked", () => {
+  it("navigates to /casos when logo is clicked", () => {
     const onNavigate = vi.fn();
-    render(<Navbar onNavigate={onNavigate} onLogout={() => {}} user={user} />);
+    render(<Navbar onNavigate={onNavigate} onLogout={() => { }} user={user} />);
 
     const logo = screen.getByRole("img", { name: /vincula logo/i });
     fireEvent.click(logo);
-    expect(onNavigate).toHaveBeenCalledWith("/home");
+    expect(onNavigate).toHaveBeenCalledWith("/casos");
   });
 });
