@@ -1,0 +1,13 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: 3000
+    ports:
+      - "5173:3000"   # host:container — change 5173 if you prefer another host port
+    restart: unless-stopped
+    container_name: next-web
