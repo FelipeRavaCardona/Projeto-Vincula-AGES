@@ -62,6 +62,24 @@ export const texts = {
   'cases.title.changeNameDesc': 'Altere o nome do caso abaixo.',
   'cases.title.changeSituationDesc': 'Selecione a nova situação do caso.',
   'cases.title.addFileDesc': 'Selecione um arquivo para anexar ao caso.',
+
+  // Visualization Tab
+  'visualization.filters': 'Filtros',
+  'visualization.filtersDesc': 'Clique em um filtro para aplicá-lo',
+  'visualization.availableFiles': 'Arquivos Disponíveis ({count})',
+  'visualization.availableFilesDesc': 'Clique em um arquivo para carregar seus dados para a tabela',
+  'visualization.noFiles': 'Nenhum arquivo disponível.',
+  'visualization.noData': 'Nenhum dado encontrado.',
+  'visualization.loading': '...',
+  'visualization.investigatedLabel': 'Investigado',
+  'visualization.cpfCnpjLabel': 'CPF | CNPJ',
+  'visualization.destinationLabel': 'Destino',
+  'visualization.clearButton': 'Limpar',
+  'visualization.investigatedPlaceholder': 'Beto Barbosa',
+  'visualization.cpfCnpjPlaceholder': 'Insira o nome ou cpf / cnpj',
+  'visualization.destinationPlaceholder': 'Insira o nome ou cpf / cnpj destino',
+  'visualization.filesLoadError': 'Falha ao carregar arquivos.',
+  'visualization.dataLoadError': 'Falha ao carregar dados do arquivo.',
 } as const;
 
 export type TextKey = keyof typeof texts;

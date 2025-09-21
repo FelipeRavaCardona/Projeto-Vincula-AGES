@@ -1,0 +1,97 @@
+
+.visualizationContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1rem; 
+
+.sectionCard {
+padding: 1.5rem;
+}
+
+.sectionSubtitle {
+  margin-bottom: 1rem;
+}
+
+.chipsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+
+.chip {
+  font-weight: 500 !important; 
+}
+
+
+.filterChip {
+  background-color: #fceee6 !important;
+  color: #ff6600 !important;
+  border-color: #ff6600 !important;
+}
+
+
+.selectedChip {
+  background-color: #ff6600 !important;
+  color: #ffffff !important;
+  border-color: #ff6600 !important;
+  font-weight: 600 !important;
+}
+
+
+.tableFilters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  align-items: flex-end;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.filterInputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.filterLabel {
+  font-weight: 600;
+  color: #555;
+  text-transform: uppercase;
+  font-size: 0.75rem !important;
+}
+
+.filterActions {
+  display: flex;
+  gap: 0.5rem;
+  align-self: flex-end;
+}
+
+
+.searchButton {
+  border: 1px solid;
+ border-radius: 4px !important;
+}
+
+
+.tableWrapper {
+  overflow-x: auto;
+  max-height: 600px; 
+  border: 1px solid #e0e0e0; 
+}
+
+.tableHeaderCell {
+  background-color: #f9f9f9 !important;
+  font-weight: 600 !important;
+  color: #333 !important;
+  text-transform: uppercase;
+  font-size: 0.75rem !important;
+}
+
+.tableCell {
+  font-size: 0.875rem !important;
+}
+  color: #555 !important;
+}
